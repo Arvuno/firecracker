@@ -65,7 +65,7 @@ fn msrs_to_modifier(msrs: &BTreeMap<u32, u64>) -> Vec<RegisterModifier> {
 // CPU configuration dump is used to check diff between CPU models and detect changes caused by
 // Firecracker/KVM/BIOS changes.
 //
-// Fireracker diables some features (e.g., PMU) and doesn't support some features (e.g., Hyper-V),
+// Firecracker disables some features (e.g., PMU) and doesn't support some features (e.g., Hyper-V),
 // MSRs related to such features are not useful as CPU configuration dump. Excluding such MSRs
 // reduces maintenance cost when KVM makes change their default values.
 const MSR_EXCLUSION_LIST: [MsrRange; 10] = [

@@ -365,7 +365,7 @@ impl Env {
         match pid {
             0 => {
                 if is_session_leader {
-                    // SAFETY: Safe bacause it doesn't take any input parameters.
+                    // SAFETY: Safe because it doesn't take any input parameters.
                     SyscallReturnCode(unsafe { libc::setsid() })
                         .into_empty_result()
                         .map_err(JailerError::SetSid)?;

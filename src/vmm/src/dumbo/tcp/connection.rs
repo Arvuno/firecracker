@@ -823,7 +823,7 @@ impl Connection {
 
         if self.send_rst.is_some() {
             // A RST is pending. Try to write it, and change the state of the connection to reset
-            // if successfull.
+            // if successful.
             let segment = self.write_control_segment::<R>(buf, mss_reserved)?;
             self.set_flags(ConnStatusFlags::RESET);
             return Ok(Some(segment));
